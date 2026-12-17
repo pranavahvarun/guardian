@@ -2,6 +2,7 @@
 testing/robustness.py -- Phase 2 updated scenario testing (17 Dec 2026).
 
     py -m testing.robustness new        N1-N5, clean, once
+    py -m testing.robustness new --brief    same run, narrow table for slides
     py -m testing.robustness faults     every scenario under every fault
     py -m testing.robustness all        both
     py -m testing.robustness show       print the saved results (no rerun)
@@ -115,7 +116,24 @@ def _worker(name):
     return out
 
 
-def run_new():
+def _brief(res, fp):
+    """Narrow table for slides (about 70 characters wide)."""
+    L = ["New scenarios N1-N5, first run",
+         f"frozen settings {fp[:8]}, expected results locked {_lock_fp()[:8]}", "",
+         f"  {'id':3s} {'scenario':31s} {'expected':15s} {'got':10s} result",
+         "  " + "-" * 69]
+    for r in res:
+        nid, short = r["name"].split(" ", 1)
+        got = r["got"].split(",")[0]
+        ok = ("PASS" if r["ok"] else "FAIL") + ("*" if r["provisional"] else "")
+        L.append(f"  {nid:3s} {short:31s} {r['expected']:15s} {got:10s} {ok}")
+    n = sum(r["ok"] for r in res)
+    L += ["  " + "-" * 69, f"  {n} of {len(res)} as expected",
+          "  * heart rate limits 60/100 bpm not yet confirmed"]
+    return L
+
+
+def run_new(brief=False):
     from simulator.new_scenarios import NEW, build_new
     fp = _check_frozen()
     res = []
@@ -130,6 +148,8 @@ def run_new():
                       f"expectations locked {_lock_fp()}")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "new_scenarios.txt").write_text("\n".join(L) + "\n")
+    if brief:
+        L = _brief(res, fp)
     print("\n".join(L))
 
 
@@ -186,6 +206,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["new", "faults", "all", "show", "summary"])
     ap.add_argument("--procs", type=int, default=2)
+    ap.add_argument("--brief", action="store_true", help="narrow table (for slides)")
     a = ap.parse_args(argv)
     if a.mode == "summary":                 # rebuild robustness.txt from the saved runs
         import pandas as pd
@@ -202,7 +223,7 @@ def main(argv=None):
             print((OUT / f).read_text() if (OUT / f).exists() else f"{f}: not run yet")
         return
     if a.mode in ("new", "all"):
-        run_new()
+        run_new(a.brief)
     if a.mode in ("faults", "all"):
         run_faults(a.procs)
 
