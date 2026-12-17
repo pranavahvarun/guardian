@@ -1,0 +1,487 @@
+scenario,condition,seed,expected,got,got_level,ok,path,t_alert,t_caregiver,event_t,provisional
+normal_day,clean,0,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,loss 5%,1,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,loss 5%,2,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,loss 5%,3,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,loss 10%,1,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,loss 10%,2,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,loss 10%,3,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,loss 20%,1,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,loss 20%,2,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,loss 20%,3,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,loss 30%,1,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,loss 30%,2,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,loss 30%,3,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,IMU noise low,1,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,IMU noise mid,1,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,IMU noise high,1,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,PPG noise 0.5,1,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,PPG noise 1.0,1,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,rotated 20 deg,0,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,rotated 45 deg,0,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,rotated 90 deg,0,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,clock -2%,0,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,clock +2%,0,nothing,nothing,nothing,True,nothing,,,,False
+normal_day,clock +5%,0,nothing,nothing,nothing,True,nothing,,,,False
+hard_fall_long_lie,clean,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,60.78,91.78,54.14,False
+hard_fall_long_lie,loss 5%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,60.78,91.78,54.14,False
+hard_fall_long_lie,loss 5%,2,caregiver,alert,alert,False,check-in -> cleared -> check-in -> alert,107.9,,54.14,False
+hard_fall_long_lie,loss 5%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,60.78,91.78,54.14,False
+hard_fall_long_lie,loss 10%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,68.22,99.22,54.14,False
+hard_fall_long_lie,loss 10%,2,caregiver,alert,alert,False,check-in -> cleared -> check-in -> alert,107.9,,54.14,False
+hard_fall_long_lie,loss 10%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,60.78,91.78,54.14,False
+hard_fall_long_lie,loss 20%,1,caregiver,alert,alert,False,check-in -> cleared -> check-in -> alert,107.9,,54.14,False
+hard_fall_long_lie,loss 20%,2,caregiver,alert,alert,False,check-in -> cleared -> check-in -> alert,107.9,,54.14,False
+hard_fall_long_lie,loss 20%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,60.78,91.78,54.14,False
+hard_fall_long_lie,loss 30%,1,caregiver,alert,alert,False,check-in -> cleared -> check-in -> alert,107.9,,54.14,False
+hard_fall_long_lie,loss 30%,2,caregiver,alert,alert,False,check-in -> cleared -> check-in -> alert,107.9,,54.14,False
+hard_fall_long_lie,loss 30%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,62.02,93.02,54.14,False
+hard_fall_long_lie,dropout 1 s,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,69.46,100.46,54.14,False
+hard_fall_long_lie,dropout 3 s,0,caregiver,alert,alert,False,check-in -> alert,125.26,,54.14,False
+hard_fall_long_lie,dropout 5 s,0,caregiver,alert,alert,False,check-in -> alert,125.26,,54.14,False
+hard_fall_long_lie,IMU noise low,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,60.78,91.78,54.14,False
+hard_fall_long_lie,IMU noise mid,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,60.78,91.78,54.14,False
+hard_fall_long_lie,IMU noise high,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,60.78,91.78,54.14,False
+hard_fall_long_lie,PPG noise 0.5,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,60.78,91.78,54.14,False
+hard_fall_long_lie,PPG noise 1.0,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,60.78,91.78,54.14,False
+hard_fall_long_lie,rotated 20 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,60.78,91.78,54.14,False
+hard_fall_long_lie,rotated 45 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,69.46,100.46,54.14,False
+hard_fall_long_lie,rotated 90 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,60.78,91.78,54.14,False
+hard_fall_long_lie,clock -2%,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,62.02,93.02,55.24,False
+hard_fall_long_lie,clock +2%,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,53.08,False
+hard_fall_long_lie,clock +5%,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,58.3,89.3,51.56,False
+fall_then_get_up,clean,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,loss 5%,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,58.3,,50.16,False
+fall_then_get_up,loss 5%,2,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,loss 5%,3,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,loss 10%,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,58.3,,50.16,False
+fall_then_get_up,loss 10%,2,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,loss 10%,3,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,loss 20%,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,59.54,,50.16,False
+fall_then_get_up,loss 20%,2,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,55.82,,50.16,False
+fall_then_get_up,loss 20%,3,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,loss 30%,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,58.3,,50.16,False
+fall_then_get_up,loss 30%,2,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,loss 30%,3,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,dropout 1 s,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,dropout 3 s,0,alert,"nothing, NOT cleared",nothing,False,nothing,,,50.16,False
+fall_then_get_up,dropout 5 s,0,alert,"nothing, NOT cleared",nothing,False,nothing,,,50.16,False
+fall_then_get_up,IMU noise low,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,IMU noise mid,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,IMU noise high,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,55.82,,50.16,False
+fall_then_get_up,PPG noise 0.5,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,PPG noise 1.0,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,rotated 20 deg,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,rotated 45 deg,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,55.82,,50.16,False
+fall_then_get_up,rotated 90 deg,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,50.16,False
+fall_then_get_up,clock -2%,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,51.18,False
+fall_then_get_up,clock +2%,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,55.82,,49.18,False
+fall_then_get_up,clock +5%,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,54.58,,47.77,False
+faint_collapse,clean,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,loss 5%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,loss 5%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,loss 5%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,loss 10%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,58.3,89.3,46.0,False
+faint_collapse,loss 10%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,loss 10%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,loss 20%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,58.3,89.3,46.0,False
+faint_collapse,loss 20%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,58.3,89.3,46.0,False
+faint_collapse,loss 20%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,loss 30%,1,caregiver,nothing,nothing,False,nothing,,,46.0,False
+faint_collapse,loss 30%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,57.06,88.06,46.0,False
+faint_collapse,loss 30%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,dropout 1 s,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,dropout 3 s,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,dropout 5 s,0,caregiver,nothing,nothing,False,nothing,,,46.0,False
+faint_collapse,IMU noise low,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,IMU noise mid,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,IMU noise high,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,PPG noise 0.5,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,PPG noise 1.0,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,rotated 20 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,rotated 45 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,rotated 90 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,55.82,86.82,46.0,False
+faint_collapse,clock -2%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,57.06,88.06,46.94,False
+faint_collapse,clock +2%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,54.58,85.58,45.1,False
+faint_collapse,clock +5%,0,caregiver,alert,alert,False,check-in -> alert,99.22,,43.81,False
+false_alarm,clean,0,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,loss 5%,1,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,loss 5%,2,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,loss 5%,3,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,loss 10%,1,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,loss 10%,2,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,loss 10%,3,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,loss 20%,1,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,loss 20%,2,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,loss 20%,3,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,loss 30%,1,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,loss 30%,2,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,loss 30%,3,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,IMU noise low,1,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,IMU noise mid,1,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,IMU noise high,1,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,PPG noise 0.5,1,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,PPG noise 1.0,1,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,rotated 20 deg,0,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,rotated 45 deg,0,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,rotated 90 deg,0,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,clock -2%,0,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,clock +2%,0,nothing,nothing,nothing,True,nothing,,,,False
+false_alarm,clock +5%,0,nothing,nothing,nothing,True,nothing,,,,False
+hr_spike_no_fall,clean,0,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,loss 5%,1,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,loss 5%,2,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,loss 5%,3,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,loss 10%,1,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,loss 10%,2,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,loss 10%,3,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,loss 20%,1,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,loss 20%,2,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,loss 20%,3,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,loss 30%,1,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,loss 30%,2,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,loss 30%,3,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,IMU noise low,1,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,IMU noise mid,1,check-in,nothing,nothing,False,nothing,,,,True
+hr_spike_no_fall,IMU noise high,1,check-in,nothing,nothing,False,nothing,,,,True
+hr_spike_no_fall,PPG noise 0.5,1,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,PPG noise 1.0,1,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,rotated 20 deg,0,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,rotated 45 deg,0,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,rotated 90 deg,0,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,clock -2%,0,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,clock +2%,0,check-in,check-in,check-in,True,check-in,,,,True
+hr_spike_no_fall,clock +5%,0,check-in,check-in,check-in,True,check-in,,,,True
+night_sleep,clean,0,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,loss 5%,1,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,loss 5%,2,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,loss 5%,3,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,loss 10%,1,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,loss 10%,2,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,loss 10%,3,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,loss 20%,1,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,loss 20%,2,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,loss 20%,3,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,loss 30%,1,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,loss 30%,2,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,loss 30%,3,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,IMU noise low,1,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,IMU noise mid,1,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,IMU noise high,1,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,PPG noise 0.5,1,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,PPG noise 1.0,1,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,rotated 20 deg,0,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,rotated 45 deg,0,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,rotated 90 deg,0,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,clock -2%,0,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,clock +2%,0,nothing,nothing,nothing,True,nothing,,,,False
+night_sleep,clock +5%,0,nothing,nothing,nothing,True,nothing,,,,False
+T1,clean,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,99.22,130.22,51.96,False
+T1,loss 5%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,62.02,93.02,51.96,False
+T1,loss 5%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,99.22,130.22,51.96,False
+T1,loss 5%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,99.22,130.22,51.96,False
+T1,loss 10%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,99.22,130.22,51.96,False
+T1,loss 10%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,99.22,130.22,51.96,False
+T1,loss 10%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,99.22,130.22,51.96,False
+T1,loss 20%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,86.82,117.82,51.96,False
+T1,loss 20%,2,caregiver,nothing,nothing,False,nothing,,,51.96,False
+T1,loss 20%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,99.22,130.22,51.96,False
+T1,loss 30%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,86.82,117.82,51.96,False
+T1,loss 30%,2,caregiver,nothing,nothing,False,nothing,,,51.96,False
+T1,loss 30%,3,caregiver,nothing,nothing,False,nothing,,,51.96,False
+T1,dropout 1 s,0,caregiver,check-in,check-in,False,check-in,,,51.96,False
+T1,dropout 3 s,0,caregiver,nothing,nothing,False,nothing,,,51.96,False
+T1,dropout 5 s,0,caregiver,nothing,nothing,False,nothing,,,51.96,False
+T1,IMU noise low,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,100.46,131.46,51.96,False
+T1,IMU noise mid,1,caregiver,check-in,check-in,False,check-in,,,51.96,False
+T1,IMU noise high,1,caregiver,check-in,check-in,False,check-in,,,51.96,False
+T1,PPG noise 0.5,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,99.22,130.22,51.96,False
+T1,PPG noise 1.0,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,99.22,130.22,51.96,False
+T1,rotated 20 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,99.22,130.22,51.96,False
+T1,rotated 45 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,99.22,130.22,51.96,False
+T1,rotated 90 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,99.22,130.22,51.96,False
+T1,clock -2%,0,caregiver,nothing,nothing,False,nothing,,,53.02,False
+T1,clock +2%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,59.54,90.54,50.94,False
+T1,clock +5%,0,caregiver,nothing,nothing,False,nothing,,,49.49,False
+T2,clean,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,60.78,,51.22,False
+T2,loss 5%,1,alert,"nothing, NOT cleared",nothing,False,nothing,,,51.22,False
+T2,loss 5%,2,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,60.78,,51.22,False
+T2,loss 5%,3,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,62.02,,51.22,False
+T2,loss 10%,1,alert,"nothing, NOT cleared",nothing,False,nothing,,,51.22,False
+T2,loss 10%,2,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,62.02,,51.22,False
+T2,loss 10%,3,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,62.02,,51.22,False
+T2,loss 20%,1,alert,"nothing, NOT cleared",nothing,False,nothing,,,51.22,False
+T2,loss 20%,2,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,60.78,,51.22,False
+T2,loss 20%,3,alert,"nothing, NOT cleared",nothing,False,nothing,,,51.22,False
+T2,loss 30%,1,alert,"nothing, NOT cleared",nothing,False,nothing,,,51.22,False
+T2,loss 30%,2,alert,"nothing, NOT cleared",nothing,False,nothing,,,51.22,False
+T2,loss 30%,3,alert,"nothing, NOT cleared",nothing,False,nothing,,,51.22,False
+T2,dropout 1 s,0,alert,"check-in, cleared",check-in,False,check-in -> cleared,,,51.22,False
+T2,dropout 3 s,0,alert,"nothing, NOT cleared",nothing,False,nothing,,,51.22,False
+T2,dropout 5 s,0,alert,"nothing, NOT cleared",nothing,False,nothing,,,51.22,False
+T2,IMU noise low,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,60.78,,51.22,False
+T2,IMU noise mid,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,60.78,,51.22,False
+T2,IMU noise high,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,60.78,,51.22,False
+T2,PPG noise 0.5,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,60.78,,51.22,False
+T2,PPG noise 1.0,1,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,60.78,,51.22,False
+T2,rotated 20 deg,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,59.54,,51.22,False
+T2,rotated 45 deg,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,58.3,,51.22,False
+T2,rotated 90 deg,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,58.3,,51.22,False
+T2,clock -2%,0,alert,"check-in, cleared",check-in,False,check-in -> cleared,,,52.27,False
+T2,clock +2%,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,60.78,,50.22,False
+T2,clock +5%,0,alert,"alert, cleared",alert,True,check-in -> alert -> cleared,57.06,,48.78,False
+T3,clean,0,nothing,nothing,nothing,True,nothing,,,,False
+T3,loss 5%,1,nothing,nothing,nothing,True,nothing,,,,False
+T3,loss 5%,2,nothing,nothing,nothing,True,nothing,,,,False
+T3,loss 5%,3,nothing,nothing,nothing,True,nothing,,,,False
+T3,loss 10%,1,nothing,nothing,nothing,True,nothing,,,,False
+T3,loss 10%,2,nothing,nothing,nothing,True,nothing,,,,False
+T3,loss 10%,3,nothing,nothing,nothing,True,nothing,,,,False
+T3,loss 20%,1,nothing,nothing,nothing,True,nothing,,,,False
+T3,loss 20%,2,nothing,nothing,nothing,True,nothing,,,,False
+T3,loss 20%,3,nothing,nothing,nothing,True,nothing,,,,False
+T3,loss 30%,1,nothing,nothing,nothing,True,nothing,,,,False
+T3,loss 30%,2,nothing,check-in,check-in,False,check-in -> cleared,,,,False
+T3,loss 30%,3,nothing,nothing,nothing,True,nothing,,,,False
+T3,IMU noise low,1,nothing,nothing,nothing,True,nothing,,,,False
+T3,IMU noise mid,1,nothing,nothing,nothing,True,nothing,,,,False
+T3,IMU noise high,1,nothing,nothing,nothing,True,nothing,,,,False
+T3,PPG noise 0.5,1,nothing,nothing,nothing,True,nothing,,,,False
+T3,PPG noise 1.0,1,nothing,nothing,nothing,True,nothing,,,,False
+T3,rotated 20 deg,0,nothing,nothing,nothing,True,nothing,,,,False
+T3,rotated 45 deg,0,nothing,nothing,nothing,True,nothing,,,,False
+T3,rotated 90 deg,0,nothing,nothing,nothing,True,nothing,,,,False
+T3,clock -2%,0,nothing,nothing,nothing,True,nothing,,,,False
+T3,clock +2%,0,nothing,nothing,nothing,True,nothing,,,,False
+T3,clock +5%,0,nothing,nothing,nothing,True,nothing,,,,False
+T4,clean,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,76.9,107.9,41.76,False
+T4,loss 5%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,78.14,109.14,41.76,False
+T4,loss 5%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,76.9,107.9,41.76,False
+T4,loss 5%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,78.14,109.14,41.76,False
+T4,loss 10%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,76.9,107.9,41.76,False
+T4,loss 10%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,78.14,109.14,41.76,False
+T4,loss 10%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,75.66,106.66,41.76,False
+T4,loss 20%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,79.38,110.38,41.76,False
+T4,loss 20%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,78.14,109.14,41.76,False
+T4,loss 20%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,75.66,106.66,41.76,False
+T4,loss 30%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,75.66,106.66,41.76,False
+T4,loss 30%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,50.86,81.86,41.76,False
+T4,loss 30%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,74.42,105.42,41.76,False
+T4,dropout 1 s,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,78.14,109.14,41.76,False
+T4,dropout 3 s,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,58.3,89.3,41.76,False
+T4,dropout 5 s,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,78.14,109.14,41.76,False
+T4,IMU noise low,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,76.9,107.9,41.76,False
+T4,IMU noise mid,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,107.9,138.9,41.76,False
+T4,IMU noise high,1,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,107.9,138.9,41.76,False
+T4,PPG noise 0.5,1,caregiver,check-in,check-in,False,check-in,,,41.76,False
+T4,PPG noise 1.0,1,caregiver,check-in,check-in,False,check-in,,,41.76,False
+T4,rotated 20 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,76.9,107.9,41.76,False
+T4,rotated 45 deg,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,74.42,105.42,41.76,False
+T4,rotated 90 deg,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,59.54,90.54,41.76,False
+T4,clock -2%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,76.9,107.9,42.61,False
+T4,clock +2%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,75.66,106.66,40.94,False
+T4,clock +5%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,73.18,104.18,39.77,False
+T5,clean,0,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,42.18,,30.62,False
+T5,loss 5%,1,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,42.18,,30.62,False
+T5,loss 5%,2,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,42.18,,30.62,False
+T5,loss 5%,3,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,42.18,,30.62,False
+T5,loss 10%,1,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,42.18,,30.62,False
+T5,loss 10%,2,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,42.18,,30.62,False
+T5,loss 10%,3,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,40.94,,30.62,False
+T5,loss 20%,1,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,42.18,,30.62,False
+T5,loss 20%,2,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,42.18,,30.62,False
+T5,loss 20%,3,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,40.94,,30.62,False
+T5,loss 30%,1,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,40.94,,30.62,False
+T5,loss 30%,2,check-in/alert,"nothing, NOT cleared",nothing,False,nothing,,,30.62,False
+T5,loss 30%,3,check-in/alert,"check-in, cleared",check-in,True,check-in -> cleared,,,30.62,False
+T5,dropout 1 s,0,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,42.18,,30.62,False
+T5,dropout 3 s,0,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,40.94,,30.62,False
+T5,dropout 5 s,0,check-in/alert,"nothing, NOT cleared",nothing,False,nothing,,,30.62,False
+T5,IMU noise low,1,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,42.18,,30.62,False
+T5,IMU noise mid,1,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,42.18,,30.62,False
+T5,IMU noise high,1,check-in/alert,"caregiver, NOT cleared",caregiver,False,check-in -> alert -> caregiver,42.18,73.18,30.62,False
+T5,PPG noise 0.5,1,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,42.18,,30.62,False
+T5,PPG noise 1.0,1,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,42.18,,30.62,False
+T5,rotated 20 deg,0,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,40.94,,30.62,False
+T5,rotated 45 deg,0,check-in/alert,"caregiver, NOT cleared",caregiver,False,check-in -> alert -> caregiver,40.94,71.94,30.62,False
+T5,rotated 90 deg,0,check-in/alert,"caregiver, NOT cleared",caregiver,False,check-in -> alert -> caregiver,40.94,71.94,30.62,False
+T5,clock -2%,0,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,40.94,,31.24,False
+T5,clock +2%,0,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,39.7,,30.02,False
+T5,clock +5%,0,check-in/alert,"alert, cleared",alert,True,check-in -> alert -> cleared,40.94,,29.16,False
+T6,clean,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,91.78,122.78,,True
+T6,loss 5%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,91.78,122.78,,True
+T6,loss 5%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,91.78,122.78,,True
+T6,loss 5%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,91.78,122.78,,True
+T6,loss 10%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,91.78,122.78,,True
+T6,loss 10%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,88.06,119.06,,True
+T6,loss 10%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,85.58,116.58,,True
+T6,loss 20%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,91.78,122.78,,True
+T6,loss 20%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,84.34,115.34,,True
+T6,loss 20%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,91.78,122.78,,True
+T6,loss 30%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,91.78,122.78,,True
+T6,loss 30%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,88.06,119.06,,True
+T6,loss 30%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,95.5,126.5,,True
+T6,IMU noise low,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,91.78,122.78,,True
+T6,IMU noise mid,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,117.82,148.82,,True
+T6,IMU noise high,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,117.82,148.82,,True
+T6,PPG noise 0.5,1,caregiver,nothing,nothing,False,nothing,,,,True
+T6,PPG noise 1.0,1,caregiver,nothing,nothing,False,nothing,,,,True
+T6,rotated 20 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,91.78,122.78,,True
+T6,rotated 45 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,91.78,122.78,,True
+T6,rotated 90 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,91.78,122.78,,True
+T6,clock -2%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,89.3,120.3,,True
+T6,clock +2%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,89.3,120.3,,True
+T6,clock +5%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,88.06,119.06,,True
+T7,clean,0,nothing,nothing,nothing,True,nothing,,,,False
+T7,loss 5%,1,nothing,nothing,nothing,True,nothing,,,,False
+T7,loss 5%,2,nothing,nothing,nothing,True,nothing,,,,False
+T7,loss 5%,3,nothing,nothing,nothing,True,nothing,,,,False
+T7,loss 10%,1,nothing,nothing,nothing,True,nothing,,,,False
+T7,loss 10%,2,nothing,nothing,nothing,True,nothing,,,,False
+T7,loss 10%,3,nothing,nothing,nothing,True,nothing,,,,False
+T7,loss 20%,1,nothing,nothing,nothing,True,nothing,,,,False
+T7,loss 20%,2,nothing,nothing,nothing,True,nothing,,,,False
+T7,loss 20%,3,nothing,nothing,nothing,True,nothing,,,,False
+T7,loss 30%,1,nothing,nothing,nothing,True,nothing,,,,False
+T7,loss 30%,2,nothing,nothing,nothing,True,nothing,,,,False
+T7,loss 30%,3,nothing,nothing,nothing,True,nothing,,,,False
+T7,IMU noise low,1,nothing,alert,alert,False,check-in -> alert -> cleared,90.54,,,False
+T7,IMU noise mid,1,nothing,alert,alert,False,check-in -> alert -> cleared,90.54,,,False
+T7,IMU noise high,1,nothing,alert,alert,False,check-in -> alert,90.54,,,False
+T7,PPG noise 0.5,1,nothing,nothing,nothing,True,nothing,,,,False
+T7,PPG noise 1.0,1,nothing,nothing,nothing,True,nothing,,,,False
+T7,rotated 20 deg,0,nothing,alert,alert,False,check-in -> cleared -> alert,101.7,,,False
+T7,rotated 45 deg,0,nothing,alert,alert,False,check-in -> cleared -> check-in -> alert,90.54,,,False
+T7,rotated 90 deg,0,nothing,alert,alert,False,check-in -> cleared -> check-in -> alert,90.54,,,False
+T7,clock -2%,0,nothing,nothing,nothing,True,nothing,,,,False
+T7,clock +2%,0,nothing,nothing,nothing,True,nothing,,,,False
+T7,clock +5%,0,nothing,nothing,nothing,True,nothing,,,,False
+N1,clean,0,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,loss 5%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,loss 5%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,loss 5%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,128.98,159.98,51.6,False
+N1,loss 10%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,loss 10%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,127.74,158.74,51.6,False
+N1,loss 10%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,128.98,159.98,51.6,False
+N1,loss 20%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,loss 20%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,127.74,158.74,51.6,False
+N1,loss 20%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,127.74,158.74,51.6,False
+N1,loss 30%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,127.74,158.74,51.6,False
+N1,loss 30%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,127.74,158.74,51.6,False
+N1,loss 30%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,127.74,158.74,51.6,False
+N1,dropout 1 s,0,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,dropout 3 s,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,127.74,158.74,51.6,False
+N1,dropout 5 s,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,127.74,158.74,51.6,False
+N1,IMU noise low,1,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,IMU noise mid,1,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,IMU noise high,1,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,PPG noise 0.5,1,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,PPG noise 1.0,1,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,rotated 20 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,rotated 45 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,rotated 90 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,58.3,158.74,51.6,False
+N1,clock -2%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,59.54,161.22,52.65,False
+N1,clock +2%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,57.06,156.26,50.59,False
+N1,clock +5%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> cleared -> check-in -> alert -> caregiver,57.06,153.78,49.14,False
+N2,clean,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,loss 5%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,loss 5%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,loss 5%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,loss 10%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,loss 10%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,loss 10%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,loss 20%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,62.02,93.02,54.74,False
+N2,loss 20%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,loss 20%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,loss 30%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,62.02,93.02,54.74,False
+N2,loss 30%,2,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,loss 30%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,dropout 1 s,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,64.5,95.5,54.74,False
+N2,dropout 3 s,0,caregiver,nothing,nothing,False,nothing,,,54.74,False
+N2,dropout 5 s,0,caregiver,nothing,nothing,False,nothing,,,54.74,False
+N2,IMU noise low,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,IMU noise mid,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,IMU noise high,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,PPG noise 0.5,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,PPG noise 1.0,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,rotated 20 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,54.74,False
+N2,rotated 45 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,62.02,93.02,54.74,False
+N2,rotated 90 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,62.02,93.02,54.74,False
+N2,clock -2%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,63.26,94.26,55.86,False
+N2,clock +2%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,59.54,90.54,53.67,False
+N2,clock +5%,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,60.78,91.78,52.13,False
+N3,clean,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,loss 5%,1,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,loss 5%,2,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,loss 5%,3,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,loss 10%,1,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,loss 10%,2,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,loss 10%,3,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,loss 20%,1,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,loss 20%,2,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,loss 20%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,loss 30%,1,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,66.98,97.98,61.22,False
+N3,loss 30%,2,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,loss 30%,3,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,dropout 1 s,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,dropout 3 s,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,97.98,128.98,61.22,False
+N3,dropout 5 s,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,97.98,128.98,61.22,False
+N3,IMU noise low,1,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,IMU noise mid,1,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,IMU noise high,1,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,PPG noise 0.5,1,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,PPG noise 1.0,1,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,rotated 20 deg,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,rotated 45 deg,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,75.66,106.66,61.22,False
+N3,rotated 90 deg,0,caregiver,caregiver,caregiver,True,check-in -> alert -> caregiver,68.22,99.22,61.22,False
+N3,clock -2%,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,69.46,100.46,62.47,False
+N3,clock +2%,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,66.98,97.98,60.02,False
+N3,clock +5%,0,caregiver,caregiver,caregiver,True,check-in -> cleared -> check-in -> alert -> caregiver,64.5,95.5,58.3,False
+N4,clean,0,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,89.3,120.3,,True
+N4,loss 5%,1,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,90.54,121.54,,True
+N4,loss 5%,2,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,89.3,120.3,,True
+N4,loss 5%,3,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,89.3,120.3,,True
+N4,loss 10%,1,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,90.54,121.54,,True
+N4,loss 10%,2,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,89.3,120.3,,True
+N4,loss 10%,3,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,90.54,121.54,,True
+N4,loss 20%,1,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,91.78,122.78,,True
+N4,loss 20%,2,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,90.54,121.54,,True
+N4,loss 20%,3,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,90.54,121.54,,True
+N4,loss 30%,1,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,91.78,122.78,,True
+N4,loss 30%,2,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,90.54,121.54,,True
+N4,loss 30%,3,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,90.54,121.54,,True
+N4,IMU noise low,1,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,89.3,120.3,,True
+N4,IMU noise mid,1,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,89.3,120.3,,True
+N4,IMU noise high,1,check-in/alert,nothing,nothing,False,nothing,,,,True
+N4,PPG noise 0.5,1,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,90.54,121.54,,True
+N4,PPG noise 1.0,1,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,90.54,121.54,,True
+N4,rotated 20 deg,0,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,89.3,120.3,,True
+N4,rotated 45 deg,0,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,89.3,120.3,,True
+N4,rotated 90 deg,0,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,89.3,120.3,,True
+N4,clock -2%,0,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,90.54,121.54,,True
+N4,clock +2%,0,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,89.3,120.3,,True
+N4,clock +5%,0,check-in/alert,caregiver,caregiver,False,check-in -> alert -> caregiver,89.3,120.3,,True
+N5,clean,0,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,loss 5%,1,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,loss 5%,2,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,loss 5%,3,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,loss 10%,1,nothing,alert,alert,False,check-in -> alert -> cleared,49.62,,,False
+N5,loss 10%,2,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,loss 10%,3,nothing,alert,alert,False,check-in -> alert -> cleared,49.62,,,False
+N5,loss 20%,1,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared -> check-in -> cleared,,,,False
+N5,loss 20%,2,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,loss 20%,3,nothing,alert,alert,False,check-in -> alert -> cleared,49.62,,,False
+N5,loss 30%,1,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared -> check-in -> cleared,,,,False
+N5,loss 30%,2,nothing,alert,alert,False,check-in -> cleared -> check-in -> alert -> cleared,50.86,,,False
+N5,loss 30%,3,nothing,alert,alert,False,check-in -> alert -> cleared,49.62,,,False
+N5,IMU noise low,1,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,IMU noise mid,1,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,IMU noise high,1,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,PPG noise 0.5,1,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,PPG noise 1.0,1,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,rotated 20 deg,0,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,rotated 45 deg,0,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,rotated 90 deg,0,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,clock -2%,0,nothing,check-in,check-in,False,check-in -> cleared -> check-in -> cleared,,,,False
+N5,clock +2%,0,nothing,alert,alert,False,check-in -> cleared -> check-in -> alert -> cleared,58.3,,,False
+N5,clock +5%,0,nothing,alert,alert,False,check-in -> alert -> cleared,55.82,,,False

@@ -25,6 +25,9 @@ The band senses and sends; everything below runs on the paired laptop.
 | `backend/db/init/` | database tables, role-based access rules, demo users | Pranavah |
 | `frontend/` | web prototype, three roles, placeholder | Sudharshan |
 | `models/` | models in use; older ones in `models/archive/` | |
+| `simulator/new_scenarios.py` | Phase 2: five new scenarios N1-N5, expected outcomes locked before the first run | Pranavah |
+| `simulator/faults.py` | Phase 2: band and BLE faults (packet loss, dropout, IMU/PPG noise, rotation, clock drift) | Pranavah |
+| `testing/robustness.py` | Phase 2: updated scenario testing, new scenarios + every scenario under every fault; results in `testing/outputs/phase2/` | Pranavah |
 | `testing/` | every experiment: model choice, tuning, cross-dataset tests | Pranavah |
 | `testing/outputs/` | results, figures, `motion_module_log.txt`, Excel, `xgboost.txt` | |
 | `testing/check_stream.py` | acceptance check a new stream module must pass before Stage 6 | Pranavah |
@@ -66,6 +69,9 @@ with a warning; `pip install scikit-learn==1.6.1` removes it.
     py -m testing.module_report      (module report + scenario overview figure)
     py -m simulator.live hard_fall_long_lie   (real-time replay into the database)
     py -m core.watch --user 5        (watch live runs as Caregiver 1, in a second terminal)
+    py -m testing.robustness new     (Phase 2: new scenarios N1-N5)
+    py -m testing.robustness faults --procs 4   (Phase 2: robustness study, long run)
+    py -m testing.robustness show    (print the saved Phase 2 results)
     py -m testing.stage4 e3          (any experiment: py -m testing.<script> <step>)
 
 The full history of the motion module, with every number and decision, is in

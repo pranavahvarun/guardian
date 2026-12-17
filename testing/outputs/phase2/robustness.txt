@@ -1,0 +1,29 @@
+Robustness study (SIMULATED faults), frozen settings b2c6184d71c1ab4c
+19 scenarios: 7 tuning + 7 held-out (T1-T7) + 5 new (N1-N5)
+pass = same outcome level as the locked expectation (and 'cleared' where required)
+missed = expected caregiver, no alert at all    late = expected caregiver, alert raised but too late for the caregiver step before the scenario ended
+false = got a higher level than expected (extra check-in, alert or caregiver)
+
+  condition         runs  pass  pass %  missed  late  false  caregiver delay (s)  failed cases
+  clean               19    17     89%       0     0      2                 +0.0  N4, N5
+  loss 5%             57    49     86%       0     1      6                 +0.0  N4, N5, T2, hard_fall_long_lie
+  loss 10%            57    49     86%       0     1      6                 +0.0  N4, N5, T2, hard_fall_long_lie
+  loss 20%            57    46     81%       1     2      6                 +0.0  N4, N5, T1, T2, hard_fall_long_lie
+  loss 30%            57    41     72%       3     2      7                 +0.0  N4, N5, T1, T2, T3, T5, faint_collapse, hard_fall_long_lie
+  IMU noise low       19    16     84%       0     0      3                 +0.0  N4, N5, T7
+  IMU noise mid       19    14     74%       1     0      3                 +0.0  N4, N5, T1, T7, hr_spike_no_fall
+  IMU noise high      19    13     68%       1     0      3                 +0.0  N4, N5, T1, T5, T7, hr_spike_no_fall
+  PPG noise 0.5       19    15     79%       2     0      2                 +0.0  N4, N5, T4, T6
+  PPG noise 1.0       19    15     79%       2     0      2                 +0.0  N4, N5, T4, T6
+  rotated 20 deg      19    16     84%       0     0      3                 +0.0  N4, N5, T7
+  rotated 45 deg      19    15     79%       0     0      4                 +0.0  N4, N5, T5, T7
+  rotated 90 deg      19    15     79%       0     0      4                 +0.0  N4, N5, T5, T7
+  clock -2%           19    15     79%       1     0      2                 +1.2  N4, N5, T1, T2
+  clock +2%           19    17     89%       0     0      2                 -1.2  N4, N5
+  clock +5%           19    15     79%       1     1      2                 -3.7  N4, N5, T1, faint_collapse
+  dropout 1 s         10     8     80%       1     0      0                 +1.2  T1, T2
+  dropout 3 s         10     5     50%       2     1      0                 +0.0  N2, T1, T2, fall_then_get_up, hard_fall_long_lie
+  dropout 5 s         10     3     30%       3     1      0                 +1.2  N2, T1, T2, T5, faint_collapse, fall_then_get_up, hard_fall_long_lie
+
+  caregiver delay: median vs clean, only runs where both told the caregiver; + means later
+  dropout runs only on the scenarios with a fall (10 of 19)

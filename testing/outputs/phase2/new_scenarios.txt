@@ -1,0 +1,10 @@
+new: N1-N5 first run, frozen settings b2c6184d71c1ab4c, expectations locked 0c7f7d96e14159c5
+
+  scenario                   expected         got                ok   first type   alert at (+s after event)  caregiver at     path
+  N1 two falls, then long lie caregiver        caregiver          PASS Hard fall    58.3s (+6.7)               158.7s (+107.1)  check-in -> alert -> cleared -> check-in -> alert -> caregiver
+  N2 fall just before night  caregiver        caregiver          PASS Hard fall    63.3s (+8.5)               94.3s (+39.5)    check-in -> alert -> caregiver
+  N3 collapse while walking, low HR caregiver        caregiver          PASS Hard fall    68.2s (+7.0)               99.2s (+38.0)    check-in -> cleared -> check-in -> alert -> caregiver
+  N4 HR high after walking stops check-in/alert   caregiver          FAIL* Heart rate abnormality 89.3s                      120.3s           check-in -> alert -> caregiver
+  N5 jogging, stumble, jump  nothing          check-in           FAIL Hard fall    -                          -                check-in -> cleared -> check-in -> cleared
+  * provisional: heart-rate thresholds 60/100 bpm not yet confirmed with sources
+RESULT new: 3 of 5 as expected

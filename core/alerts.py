@@ -53,7 +53,7 @@ URGENT_STILL_S = 300.0
 SECOND_CHECKIN_GAP_S = 300.0     # v3 (team decision, 9 Oct): unresponsive only
 TEST_IDS = {f"T{i}" for i in range(1, 8)}      # held-out, saved by fusion_eval test
 LABEL = {"hard_fall": "Hard fall", "long_lie": "Long lie", "faint": "Faint",
-         "heart_rate": "Heart rate", "unresponsive": "Unresponsive"}
+         "heart_rate": "Heart rate abnormality", "unresponsive": "Unresponsive"}
 
 
 class AlertManager:

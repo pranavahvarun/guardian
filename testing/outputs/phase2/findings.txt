@@ -1,0 +1,41 @@
+Phase 2 updated scenario testing: what we learned (17 Dec 2026)
+All cases SIMULATED (real WEDA-FALL wrist motion, synthetic stillness, heart rate and PPG).
+Fusion and alerts on the frozen v3 settings b2c6184d71c1ab4c, unchanged. Nothing tuned.
+Before running anything new, T1-T7 were re-run in a fresh environment
+(scikit-learn 1.9.1, xgboost 3.4.1): identical outcomes and alert times to fusion_test_v3.txt.
+
+New scenarios N1-N5 (expectations locked before the first run, fingerprint 0c7f7d96e14159c5)
+  3 of 5 as expected.
+  N1 two falls: first alert cleared when the person got up, the second fall was caught
+     again (caregiver 37 s after the second impact). The system re-arms after a cleared alert.
+  N2 fall at 21:58: caregiver told. The lie running into night hours did not suppress it.
+  N3 collapse while walking with falling HR: caregiver told.
+  N4 FAIL (provisional): HR 120 at rest for 2 min went all the way to the caregiver.
+     Expected a check-in or alert. Depends on the 60/100 bpm limits, still not confirmed.
+  N5 FAIL: jogging plus a stumble and a jump raised two check-ins on the band (hard fall
+     type), both cleared by themselves. Caregiver never told. Vigorous movement can open
+     the impact gate.
+
+Robustness study (testing/outputs/phase2/robustness.txt, robustness_runs.csv)
+  19 scenarios x 19 conditions, 486 runs. Clean: 17 of 19 (the two new failures above).
+
+  1. BLE packet loss is tolerated up to 10%: 86% pass at 5% and 10% (clean 89%).
+     At 30% it falls to 72%. The first thing lost is the fall the person recovers
+     from (T2 never flagged), then long-lie alerts come about 47 s late
+     (hard_fall_long_lie: alert at 107.9 s instead of 60.8 s).
+  2. A BLE dropout right at the fall is the worst fault: 80% pass at 1 s, 50% at 3 s,
+     30% at 5 s. The impact is simply not seen.
+     -> design decision for the band: keep the last few seconds of IMU data in the
+        ESP32's memory and resend after reconnecting, instead of dropping it.
+  3. Band slid round the wrist (rotated 20-90 deg about the forearm axis) or a noisier IMU
+     causes false heart-rate alerts in T7 (walking with HR 115). Checked: at 45 deg the
+     Activity Recognition Module labels 22 windows walking instead of 40 and 30 windows
+     upper-body activity instead of 0, so walking no longer explains the high HR.
+     -> the activity model depends on how the band sits. Needs rotation augmentation in
+        training or an orientation check when the band is put on.
+  4. Noisy PPG (poor skin contact) makes the Heart Rate Monitoring Module distrust itself:
+     mean quality in T4 drops from 0.71 to 0.15, so the slow heart rate in T4 and T6 is not
+     used and the faint / low-HR alerts are missed. No false alarm came from noisy PPG.
+     -> the quality gate does its job (no false alarm) but low HR is then invisible.
+        Skin contact matters in the strap design.
+  5. Clock drift of +-2% barely matters (79-89% pass, caregiver times within 1.2 s).
