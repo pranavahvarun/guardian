@@ -6,6 +6,7 @@ testing/robustness.py -- Phase 2 updated scenario testing (17 Dec 2026).
     py -m testing.robustness faults     every scenario under every fault
     py -m testing.robustness all        both
     py -m testing.robustness show       print the saved results (no rerun)
+    py -m testing.robustness show --brief   fault study as a narrow grouped table
     py -m testing.robustness summary    rebuild robustness.txt from robustness_runs.csv
 
 Scenario set for the fault study (19): the 7 tuning scenarios, the 7
@@ -133,6 +134,47 @@ def _brief(res, fp):
     return L
 
 
+GROUPS = [("none", ["clean"]),
+          ("BLE packet loss", ["loss 5%", "loss 10%", "loss 20%", "loss 30%"]),
+          ("BLE dropout at the fall", ["dropout 1 s", "dropout 3 s", "dropout 5 s"]),
+          ("IMU noise", ["IMU noise low", "IMU noise mid", "IMU noise high"]),
+          ("PPG noise", ["PPG noise 0.5", "PPG noise 1.0"]),
+          ("band rotated on wrist", ["rotated 20 deg", "rotated 45 deg", "rotated 90 deg"]),
+          ("band clock drift", ["clock -2%", "clock +2%", "clock +5%"])]
+
+
+def _brief_faults():
+    """Narrow, grouped table of the saved fault study (for slides)."""
+    import pandas as pd
+    D = pd.read_csv(OUT / "robustness_runs.csv")
+    lvl = {"clean": "-", "IMU noise low": "low", "IMU noise mid": "mid",
+           "IMU noise high": "high", "PPG noise 0.5": "0.5x", "PPG noise 1.0": "1.0x"}
+    W = 74
+    L = ["Fault study: 19 scenarios, each run under simulated band and BLE faults",
+         f"frozen settings {_check_frozen()[:8]}, {len(D)} runs in total", "",
+         f"  {'fault':24s} {'level':7s} {'runs':>4s}  {'passed':>6s}  {'pass %':>6s}  "
+         f"{'missed':>6s}  {'false alarm':>11s}",
+         "  " + "-" * W]
+    for g, conds in GROUPS:
+        for i, c in enumerate(conds):
+            d = D[D.condition == c]
+            miss = int(((d.expected == "caregiver") & (d.got_level != "caregiver")).sum())
+            top = d.expected.map(lambda e: max(ORDER[x] for x in e.split("/")))
+            fa = int((d.got_level.map(ORDER) > top).sum())
+            level = lvl.get(c, c.split(" ", 1)[1] if " " in c else c)
+            if c.startswith("rotated"):
+                level = c.split()[1] + " deg"
+            L.append(f"  {(g if i == 0 else ''):24s} {level:7s} {len(d):4d}  "
+                     f"{int(d.ok.sum()):6d}  {100 * d.ok.mean():5.0f}%  {miss:6d}  {fa:11d}")
+        if g != GROUPS[-1][0]:
+            L.append("")
+    L += ["  " + "-" * W,
+          "  passed:      outcome matched the expected result fixed before the run",
+          "  missed:      caregiver alert expected but not sent within the scenario",
+          "  false alarm: a higher alert level than expected was raised"]
+    return L
+
+
 def run_new(brief=False):
     from simulator.new_scenarios import NEW, build_new
     fp = _check_frozen()
@@ -217,6 +259,9 @@ def main(argv=None):
         L = _summary(rows)
         (OUT / "robustness.txt").write_text("\n".join(L) + "\n")
         print("\n".join(L))
+        return
+    if a.mode == "show" and a.brief:
+        print("\n".join(_brief_faults()))
         return
     if a.mode == "show":
         for f in ("new_scenarios.txt", "robustness.txt"):
